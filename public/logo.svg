@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Paisa</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B6CFF"/><stop offset="1" stop-color="#22C7B8"/></linearGradient>
+    <radialGradient id="h" cx=".78" cy=".12" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#g)"/>
+  <rect width="512" height="512" rx="116" fill="url(#h)"/>
+  <rect x="3" y="3" width="506" height="506" rx="113" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6"/>
+  <g transform="translate(256 262) scale(1.15)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="34">
+    <path d="M-70 -110 H80 M-70 -50 H80 M-30 -110 Q60 -110 60 -50 Q60 10 -30 10 H-70 L50 120"/>
+  </g>
+</svg>

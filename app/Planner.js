@@ -1,0 +1,42 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { MARKUP } from "../lib/plannerMarkup";
+import { initPlanner } from "../lib/plannerLogic";
+
+export default function Planner({ uid, name }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || el.dataset.ready) return;
+    el.dataset.ready = "1";
+    initPlanner({ uid });
+    // Account menu behind the avatar: name, light/dark, log out.
+    const who = el.querySelector("#who");
+    const menu = el.querySelector("#acctMenu");
+    who.textContent = (name || "?").trim().charAt(0).toUpperCase();
+    who.setAttribute("aria-label", "Account menu for " + name);
+    el.querySelector("#whoName").textContent = name;
+    const setOpen = (open) => { menu.classList.toggle("open", open); who.setAttribute("aria-expanded", String(open)); };
+    who.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!menu.classList.contains("open")); });
+    document.addEventListener("click", (e) => { if (!menu.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+
+    // Phone tab bar: shows one group of sections at a time (CSS ignores it on wide screens).
+    const tabs = ["home", "spend", "plan", "chart"];
+    el.dataset.view = "home";
+    el.querySelectorAll(".tabbar [data-go]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const view = btn.dataset.go;
+        if (el.dataset.view === view) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+        el.dataset.view = view;
+        el.style.setProperty("--tab", tabs.indexOf(view));
+        el.querySelectorAll(".tabbar [data-go]").forEach((b) =>
+          b === btn ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")
+        );
+        window.scrollTo({ top: 0 });
+      });
+    });
+  }, [uid, name]);
+  return <main ref={ref} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: MARKUP }} />;
+}
