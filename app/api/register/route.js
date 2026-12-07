@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { cleanEmail, emailOk, hashPassword, passwordProblem, setSession } from "../../../lib/auth";
+import { cleanEmail, emailOk, hashPassword, passwordProblem, setSession, setupProblem } from "../../../lib/auth";
 import { ensureTables, sql } from "../../../lib/db";
 
 export const runtime = "nodejs";
@@ -16,6 +16,9 @@ export async function POST(request) {
   if (!emailOk(email)) return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
   const problem = passwordProblem(password);
   if (problem) return NextResponse.json({ error: problem }, { status: 400 });
+
+  const setup = setupProblem();
+  if (setup) return NextResponse.json({ error: "The app is not set up yet: " + setup }, { status: 500 });
 
   try {
     await ensureTables();
@@ -36,7 +39,7 @@ export async function POST(request) {
 
     return setSession(NextResponse.json({ ok: true }), row.id);
   } catch (e) {
-    console.error(e);
-    return NextResponse.json({ error: "Could not create the account. Try again in a minute." }, { status: 500 });
+    console.error("register failed:", e);
+    return NextResponse.json({ error: "Could not reach the database. Check DATABASE_URL in Vercel, then try again." }, { status: 500 });
   }
 }

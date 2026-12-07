@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { cleanEmail, setSession, verifyPassword } from "../../../lib/auth";
+import { cleanEmail, setSession, setupProblem, verifyPassword } from "../../../lib/auth";
 import { ensureTables, sql } from "../../../lib/db";
 
 export const runtime = "nodejs";
@@ -13,6 +13,9 @@ export async function POST(request) {
   const email = cleanEmail(body.email);
   const password = typeof body.password === "string" ? body.password : "";
   if (!email || !password) return NextResponse.json({ error: "Enter your email and password." }, { status: 400 });
+
+  const setup = setupProblem();
+  if (setup) return NextResponse.json({ error: "The app is not set up yet: " + setup }, { status: 500 });
 
   try {
     await ensureTables();
@@ -38,7 +41,7 @@ export async function POST(request) {
     await q`DELETE FROM login_fails WHERE email = ${email}`;
     return setSession(NextResponse.json({ ok: true }), user.id);
   } catch (e) {
-    console.error(e);
-    return NextResponse.json({ error: "Could not log in right now. Try again in a minute." }, { status: 500 });
+    console.error("login failed:", e);
+    return NextResponse.json({ error: "Could not reach the database. Check DATABASE_URL in Vercel, then try again." }, { status: 500 });
   }
 }
