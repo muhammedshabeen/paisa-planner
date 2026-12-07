@@ -302,6 +302,33 @@ input::placeholder{color:var(--muted);opacity:.7}
   .modal-acts .danger{order:-1}
 }
 
+/* motion: short and tied to what you just did. The reduced-motion rule near the top switches all of it off. */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes soft{from{opacity:.35}to{opacity:1}}
+@keyframes rowIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+
+/* first load (and every tab switch on phones, since sections come back from display:none) */
+main>[data-tab],.cols [data-tab]{animation:rise .38s var(--ease) both}
+.cols .col>[data-tab]:nth-child(2){animation-delay:.04s}
+.cols .col>[data-tab]:nth-child(3){animation-delay:.08s}
+.cols .col>[data-tab]:nth-child(n+4){animation-delay:.12s}
+/* month change */
+main.swap [data-tab]{animation:soft .32s ease-out both}
+/* rows you add, remove or mark paid */
+.sp.fresh,.bill.fresh{animation:rowIn .32s var(--ease) both}
+.sp,.bill{transition:opacity .19s ease,transform .19s ease}
+.sp.leaving,.bill.leaving{opacity:0;transform:translateX(14px)}
+.pay.pop{animation:pop .32s var(--ease)}
+.pay{transition:background .2s,color .2s,border-color .2s}
+/* things that open */
+.menu.open{animation:dropIn .18s var(--ease) both;transform-origin:top right}
+.bill-add[open] .bill-form{animation:rise .25s var(--ease) both}
+.auth{animation:rise .45s var(--ease) both}
+.alert.on{animation:rise .25s var(--ease) both}
+
 /* floating tab bar (phones and small tablets) */
 .tabbar{display:none}
 @media (max-width:859px){
