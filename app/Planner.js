@@ -23,7 +23,7 @@ export default function Planner({ uid, name }) {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
 
     // Phone tab bar: shows one group of sections at a time (CSS ignores it on wide screens).
-    const tabs = ["home", "spend", "plan", "chart"];
+    const tabs = ["home", "spend", "plan", "people", "chart"];
     el.dataset.view = "home";
     el.querySelectorAll(".tabbar [data-go]").forEach((btn) => {
       btn.addEventListener("click", () => {
