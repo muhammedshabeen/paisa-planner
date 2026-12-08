@@ -23,17 +23,23 @@ export default function Planner({ uid, name }) {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
 
     // Phone tab bar: shows one group of sections at a time (CSS ignores it on wide screens).
+    // The open tab is kept in the address (#people, #spend...), so a refresh stays on it.
     const tabs = ["home", "spend", "plan", "people", "chart"];
-    el.dataset.view = "home";
+    const show = (view) => {
+      el.dataset.view = view;
+      el.style.setProperty("--tab", tabs.indexOf(view));
+      el.querySelectorAll(".tabbar [data-go]").forEach((b) =>
+        b.dataset.go === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")
+      );
+    };
+    const fromHash = location.hash.slice(1).split("/")[0];
+    show(tabs.includes(fromHash) ? fromHash : "home");
     el.querySelectorAll(".tabbar [data-go]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const view = btn.dataset.go;
         if (el.dataset.view === view) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-        el.dataset.view = view;
-        el.style.setProperty("--tab", tabs.indexOf(view));
-        el.querySelectorAll(".tabbar [data-go]").forEach((b) =>
-          b === btn ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")
-        );
+        show(view);
+        history.replaceState(null, "", view === "home" ? location.pathname : "#" + view);
         window.scrollTo({ top: 0 });
       });
     });
