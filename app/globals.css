@@ -345,9 +345,12 @@ main.swap [data-tab]{animation:soft .32s ease-out both}
 .people .rowhead{margin-bottom:14px}
 .p-addbtn{width:100%}
 .people[data-mode="add"] #pCount{display:none}
-.p-empty{display:none;margin:0}
-.people[data-empty="1"] .p-empty{display:block}
-.people[data-empty="1"] #pCancel{display:none}
+.people[data-empty="1"] .today.owe{display:none}
+.people[data-empty="1"] .p-addbtn{order:2}
+.p-none{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 8px 4px}
+.p-none-ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent2));margin-bottom:6px;animation:pop .4s var(--ease) both}
+.p-none b{font-size:17px}
+.p-none p{margin:0;max-width:30ch}
 .p-formacts{display:flex;gap:10px}
 .p-formacts .primary{flex:1}
 .p-formacts .ghost{padding:13px 20px}
