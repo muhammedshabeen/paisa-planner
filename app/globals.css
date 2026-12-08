@@ -354,6 +354,8 @@ main.swap [data-tab]{animation:soft .32s ease-out both}
 .p-none p{margin:0;max-width:30ch}
 .p-sheet{width:min(460px,100%);max-height:calc(100dvh - 40px);overflow:auto}
 .p-sheet .spend-form{display:flex;flex-direction:column;gap:12px}
+.for-person label[for="pName"]{display:none}
+.p-sheet h2{overflow-wrap:anywhere}
 .today.owe .get b{color:var(--good)}
 .today.owe .give b{color:var(--bad)}
 .seg.dir{display:flex}
