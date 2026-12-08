@@ -219,12 +219,13 @@ input::placeholder{color:var(--muted);opacity:.7}
 /* step 2: EMIs and bills */
 .step-total{margin-left:auto;font-family:var(--display);font-variant-numeric:tabular-nums;font-size:17px;font-weight:700}
 .bill-list{display:flex;flex-direction:column;gap:8px}
-.bill{display:grid;grid-template-columns:1fr auto;grid-template-areas:"main amt" "main acts";gap:6px 10px;align-items:center;
+.bill{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name amt" "due acts";gap:4px 10px;align-items:center;
   background:var(--glass);border:1px solid var(--edge-soft);border-radius:var(--r-sm);padding:10px 10px 10px 12px}
-.bill-main{grid-area:main;display:flex;flex-direction:column;min-width:0}
-.bill-main b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bill-main{display:contents}
+.bill-main b{grid-area:name;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.bill-main .due{grid-area:due;min-width:0;align-self:center}
 .bill-amt{grid-area:amt;justify-self:end;font-family:var(--display);font-variant-numeric:tabular-nums;font-weight:700}
-.bill-acts{grid-area:acts;display:flex;gap:6px;justify-self:end;align-items:center}
+.bill-acts{grid-area:acts;display:flex;gap:6px;justify-self:end;align-items:center;margin-top:4px}
 .bill.is-paid .bill-main b,.bill.is-paid .bill-amt{opacity:.6}
 .due{font-size:12.5px;font-weight:600;color:var(--muted)}
 .due.paid{color:var(--good)}.due.soon{color:#F5B54A}.due.late{color:var(--bad)}
@@ -242,8 +243,8 @@ input::placeholder{color:var(--muted);opacity:.7}
 .bill-form .money-in input{font-size:22px;padding:6px 0}
 .bill-form .money-in span{font-size:18px}
 .bill-form .field>input{min-height:48px}
-.bill .edit svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.bill .edit:hover{color:var(--ink);background:var(--glass-hi)}
+.bill .edit svg,.sp .edit svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bill .edit:hover,.sp .edit:hover{color:var(--ink);background:var(--glass-hi)}
 .bill.editing{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:14px;border-color:color-mix(in srgb,var(--accent) 55%,transparent);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent);animation:rowIn .25s var(--ease,ease) both}
 .bill.editing .field>input{font-size:16px;padding:11px 12px;min-height:46px;color:var(--ink)}
@@ -280,7 +281,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 .sp-total{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:20px}
 .spend-list h3{margin:8px 0 6px;font-family:var(--display);font-size:13px;font-weight:600;color:var(--muted)}
 .sp-day{display:flex;flex-direction:column;background:var(--sunk);border:1px solid var(--edge-soft);border-radius:var(--r-md);overflow:hidden}
-.sp{display:grid;grid-template-columns:10px 1fr auto 32px;gap:12px;align-items:center;padding:11px 12px 11px 14px}
+.sp{display:grid;grid-template-columns:10px minmax(0,1fr) auto 32px 32px;gap:8px 10px;align-items:center;padding:11px 12px 11px 14px}
 .sp+.sp{border-top:1px solid var(--edge-soft)}
 .sp-dot{width:10px;height:10px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px var(--accent2)}
 .sp-dot.want{background:var(--orb3);box-shadow:0 0 10px var(--orb3)}
@@ -487,7 +488,7 @@ button,input,select,summary,a{touch-action:manipulation}
   .today .hi b{font-size:22px}
   .months strong{min-width:0;font-size:15px}
   .tagline{display:none}
-  .tabbar button{font-size:10px}
+  .tabbar button{font-size:11.5px}
   .tabbar svg{width:20px;height:20px}
 }
 
@@ -504,7 +505,8 @@ button,input,select,summary,a{touch-action:manipulation}
 /* touch screens: bigger targets, no stuck hover colours */
 @media (pointer:coarse){
   .del,.bill .del{width:40px;height:40px;font-size:18px}
-  .sp{grid-template-columns:10px 1fr auto 40px}
+  .sp{grid-template-columns:10px minmax(0,1fr) auto 38px 38px}
+  .sp .del{width:38px;height:38px}
   .mv{grid-template-columns:28px minmax(0,1fr) auto 30px 30px}
   .mv .del{width:30px;height:30px;font-size:14px}
   .pay{padding:9px 14px;font-size:14px}
@@ -516,7 +518,7 @@ button,input,select,summary,a{touch-action:manipulation}
   .ghost:hover,.months button:hover{background:var(--sunk)}
   .ghost:hover{background:var(--glass)}
   .del:hover{color:var(--muted);background:transparent}
-  .bill .edit:hover{color:var(--muted);background:transparent}
+  .bill .edit:hover,.sp .edit:hover{color:var(--muted);background:transparent}
   .primary:hover:not(:disabled){box-shadow:0 10px 30px -12px var(--accent),inset 0 1px 0 rgba(255,255,255,.35)}
 }
 
@@ -534,3 +536,18 @@ button,input,select,summary,a{touch-action:manipulation}
 #toastText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:1199px){.toast{bottom:calc(100px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.toast{transition:opacity .2s}.toast,.toast.show{transform:translate(-50%,0)}}
+.sp-edit{margin:8px}
+.sp-edit .seg.kind{display:flex}
+.sp-edit .seg.kind button{flex:1;padding:9px 6px}
+
+/* phones: status gets its own line, actions sit under it on the right */
+@media (max-width:1199px){
+  .bill{grid-template-areas:"name amt" "due due" "acts acts"}
+}
+/* the month switcher does nothing on People (entries are not per month) */
+@media (max-width:1199px){
+  main[data-view="people"] .months{visibility:hidden}
+}
+@media (max-width:699px){
+  main[data-view="people"] .months{display:none}
+}
