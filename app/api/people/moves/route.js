@@ -57,6 +57,36 @@ export async function POST(request) {
   }
 }
 
+// PATCH ?id=: change one entry's title, amount, direction and date. The person stays the same.
+export async function PATCH(request) {
+  const uid = await currentUserId();
+  if (!uid) return NextResponse.json({ error: "Not logged in" }, { status: 401 });
+  const id = Number(new URL(request.url).searchParams.get("id"));
+  if (!Number.isInteger(id) || id <= 0) return NextResponse.json({ error: "Bad id" }, { status: 400 });
+  let b = {};
+  try { b = await request.json(); } catch {}
+  const title = typeof b.title === "string" ? b.title.trim() : "";
+  const amount = Math.round(Number(b.amount) * 100) / 100;
+  const direction = b.direction === "got" ? "got" : b.direction === "gave" ? "gave" : null;
+  const date = cleanDate(b.date);
+
+  if (!direction) return NextResponse.json({ error: "Choose I gave or I got." }, { status: 400 });
+  if (!title || title.length > 60) return NextResponse.json({ error: "Enter what it was for (up to 60 characters)." }, { status: 400 });
+  if (!(amount > 0) || amount > 1e9) return NextResponse.json({ error: "Enter an amount above zero." }, { status: 400 });
+  if (!date) return NextResponse.json({ error: "Pick a valid date." }, { status: 400 });
+
+  try {
+    await ensureTables();
+    const rows = await sql()`UPDATE money_moves SET title = ${title}, amount = ${amount}, direction = ${direction}, happened_on = ${date}
+      WHERE id = ${id} AND user_id = ${uid} RETURNING id, contact_id`;
+    if (!rows.length) return NextResponse.json({ error: "That entry no longer exists." }, { status: 404 });
+    return NextResponse.json({ ok: true, id: rows[0].id, contactId: rows[0].contact_id });
+  } catch (e) {
+    console.error("move PATCH failed:", e);
+    return NextResponse.json({ error: "Could not save. Try again." }, { status: 500 });
+  }
+}
+
 // DELETE ?id=: remove one entry.
 export async function DELETE(request) {
   const uid = await currentUserId();

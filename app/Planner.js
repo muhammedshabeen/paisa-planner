@@ -24,7 +24,7 @@ export default function Planner({ uid, name }) {
 
     // Phone tab bar: shows one group of sections at a time (CSS ignores it on wide screens).
     // The open tab is kept in the address (#people, #spend...) and on the device, so a refresh stays on it.
-    const tabs = ["home", "spend", "plan", "people", "chart"];
+    const tabs = ["home", "spend", "people", "chart"];
     const show = (view) => {
       el.dataset.view = view;
       try { localStorage.setItem("paisa-tab", view); } catch {}
