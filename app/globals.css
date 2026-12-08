@@ -348,8 +348,6 @@ main.swap [data-tab]{animation:soft .32s ease-out both}
 .people .rowhead h2{display:inline;margin-right:8px}
 .p-add{padding:9px 16px;font-size:14px;flex:none}
 .p-add span{font-size:17px;line-height:0;margin-right:2px}
-.people .today.owe{margin-bottom:14px}
-.people[data-empty="1"] .today.owe{display:none}
 .p-none{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 8px 4px}
 .p-none-ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent2));margin-bottom:6px;animation:pop .4s var(--ease) both}
 .p-none b{font-size:17px}
@@ -363,7 +361,7 @@ main.swap [data-tab]{animation:soft .32s ease-out both}
 .seg.dir button[data-dir="gave"][aria-pressed="true"]{color:var(--good)}
 .seg.dir button[data-dir="got"][aria-pressed="true"]{color:var(--bad)}
 #pHint{margin-top:-4px}
-.people[data-view="detail"] > .rowhead,.people[data-view="detail"] > .today.owe,.people[data-view="detail"] #peopleList{display:none}
+.people[data-view="detail"] > .rowhead,.people[data-view="detail"] #peopleList{display:none}
 .people[data-view="list"] .p-detail{display:none}
 .person{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;background:var(--sunk);border:1px solid var(--edge-soft);border-radius:var(--r-md);display:grid;grid-template-columns:38px minmax(0,1fr) auto 10px;gap:12px;align-items:center;padding:12px 14px;transition:background .2s,transform .15s}
 .person:hover{background:var(--glass-hi)}
