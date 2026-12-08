@@ -23,17 +23,22 @@ export default function Planner({ uid, name }) {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
 
     // Phone tab bar: shows one group of sections at a time (CSS ignores it on wide screens).
-    // The open tab is kept in the address (#people, #spend...), so a refresh stays on it.
+    // The open tab is kept in the address (#people, #spend...) and on the device, so a refresh stays on it.
     const tabs = ["home", "spend", "plan", "people", "chart"];
     const show = (view) => {
       el.dataset.view = view;
+      try { localStorage.setItem("paisa-tab", view); } catch {}
       el.style.setProperty("--tab", tabs.indexOf(view));
       el.querySelectorAll(".tabbar [data-go]").forEach((b) =>
         b.dataset.go === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")
       );
     };
-    const fromHash = location.hash.slice(1).split("/")[0];
-    show(tabs.includes(fromHash) ? fromHash : "home");
+    // The address wins; if it has no tab (e.g. opened from a home-screen icon), reopen the last tab used.
+    let start = location.hash.slice(1).split("/")[0];
+    if (!tabs.includes(start)) { try { start = localStorage.getItem("paisa-tab"); } catch {} }
+    if (!tabs.includes(start)) start = "home";
+    show(start);
+    if (start !== "home" && !location.hash) history.replaceState(null, "", "#" + start);
     el.querySelectorAll(".tabbar [data-go]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const view = btn.dataset.go;

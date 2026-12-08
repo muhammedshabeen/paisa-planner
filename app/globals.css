@@ -273,7 +273,11 @@ input::placeholder{color:var(--muted);opacity:.7}
 .today-card[hidden]{display:none}
 .today .hi{background:linear-gradient(135deg,color-mix(in srgb,var(--orb1) 35%,transparent),color-mix(in srgb,var(--orb2) 25%,transparent));border-color:var(--edge)}
 .today .hi b{font-size:26px}
-.field>input[type="date"]{font-family:var(--body);font-size:16px;min-height:48px}
+.date-in{position:relative;display:block}
+.date-in input{font-family:var(--body);font-size:16px;min-height:48px;color:transparent;cursor:pointer}
+.date-in input::-webkit-datetime-edit{color:transparent}
+.date-in .date-show{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;font-family:var(--body);font-size:16px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.date-in .date-show.empty{color:var(--muted)}
 .sp-total{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:20px}
 .spend-list h3{margin:8px 0 6px;font-family:var(--display);font-size:13px;font-weight:600;color:var(--muted)}
 .sp-day{display:flex;flex-direction:column;background:var(--sunk);border:1px solid var(--edge-soft);border-radius:var(--r-md);overflow:hidden}
